@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLITCH JUMP // T-MINUS 9 DAYS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
+
+        body {
+            background: #000;
+            color: #0ff;
+            font-family: 'Orbitron', sans-serif;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                radial-gradient(circle at 30% 70%, #ff00ff30 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, #00ffff30 0%, transparent 40%),
+                #0a0015;
+            image-rendering: pixelated;
+        }
+
+        /* Animated scanline grid */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, #0000 0px, #0002 1px, #0000 2px);
+            pointer-events: none;
+            opacity: 0.4;
+            animation: scan 8s linear infinite;
+        }
+        @keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+        /* Extreme glitch container */
+        .glitch-panel {
+            position: relative;
+            padding: 50px 80px;
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #0ff, #f0f) 1;
+            border-radius: 20px;
+            background: rgba(0,10,30,0.4);
+            backdrop-filter: blur(12px);
+            box-shadow: 
+                0 0 60px #0ff,
+                0 0 120px #f0f,
+                0 0 200px rgba(255,0,255,0.3);
+            animation: megaGlitch 1.8s infinite, colorFreak 0.15s infinite;
+            z-index: 10;
+        }
+
+        /* RGB split layers */
+        .glitch-panel::before,
+        .glitch-panel::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            padding: 50px 80px;
+            background: inherit;
+            clip-path: inset(0);
+       : ;
+        }
+        .glitch-panel::before {
+            left: 4px;
+            text-shadow: -4px 0 #f00;
+            animation: glitch-1 0.5s infinite linear alternate-reverse;
+        }
+        .glitch-panel::after {
+            left: -4px;
+            text-shadow: 4px 0 #0f0;
+            animation: glitch-2 0.6s infinite linear alternate;
+        }
+
+        h1, .countdown, .label, .target {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 12px;
+            background: linear-gradient(90deg, #0ff, #f0f, #ff0, #0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: hueShift 3s infinite, flicker 0.1s infinite;
+            text-shadow: 0 0 40px currentColor;
+        }
+
+        .countdown {
+            font-size: 9rem;
+            font-weight: 900;
+            letter-spacing: 15px;
+            color: #0ff;
+            text-shadow: 
+                0 0 20px #0ff,
+                0 0 40px #0ff,
+                0 0 80px #f0f,
+                0 0 160px #f0f,
+                0 0 300px #f0f;
+            animation: 
+                superFlicker 0.08s infinite,
+                rgbShake 0.1s infinite,
+                scalePulse 2s infinite;
+            display: inline-block;
+            padding: 20px 50px;
+            background: rgba(0,0,0,0.5);
+            border: 3px double #0ff;
+            border-radius: 15px;
+        }
+
+        .label, .target {
+            letter-spacing: 8px;
+            text-shadow: 0 0 30px #f0f;
+            animation: textGlitch 2s infinite;
+        }
+
+        /* Flux Capacitor - now violently glitching */
+        .flux {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 900px; height: 900px;
+            transform: translate(-50%, -50%);
+            filter: hue-rotate(0deg) contrast(200%);
+            animation: hueSpin 1.5s infinite linear, insanePulse 0.3s infinite;
+            z-index: 1;
+        }
+        .flux::before, .flux::after, .flux span {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border: 8px solid #0ff;
+            border-top-color: #f0f;
+            border-radius: 50%;
+            box-shadow: 0 0 100px #0ff, 0 0 200px #f0f, 0 0 400px #ff0;
+            animation: spin 1s linear infinite;
+        }
+        .flux::before { transform: rotate(60deg); animation-duration: 0.8s; }
+        .flux::after  { transform: rotate(-60deg); animation-duration: 0.8s; animation-direction: reverse; }
+        .flux span    { width: 75%; height: 75%; top: 12.5%; left: 12.5%; animation-duration: 0.6s; }
+
+        /* DeLorean - glitching hard */
+        .delorean-container {
+            position: absolute;
+            bottom: 5%;
+            left: -1000px;
+            width: 1000px;
+            animation: flyIn 8s linear forwards;
+            filter: drop-shadow(0 0 60px #0ff) drop-shadow(0 0 120px #f0f);
+        }
+        .delorean { width: 100%; animation: carGlitch 0.3s infinite; }
+        .fire-trail {
+            position: absolute;
+            bottom: 50px;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(90deg, transparent, #f00, #0f0, #ff0, #0ff, #f0f, transparent);
+            filter: blur(40px) hue-rotate(0deg);
+            animation: trailFreak 0.1s infinite;
+        }
+
+        /* Flash */
+        .flash { position: fixed; inset: 0; background: white; opacity: 0; z-index: 999; pointer-events: none; }
+
+        /* KEYFRAMES - PURE CHAOS */
+        @keyframes megaGlitch {
+            0%,100% { transform: translate(0); }
+            10% { transform: translate(-10px, -10px); }
+            20% { transform: translate(10px, -8px); }
+            30% { transform: translate(-8px, 10px); }
+            40% { transform: translate(12px, 6px); }
+            70% { transform: translate(-6px, -12px); }
+            90% { transform: translate(8px, 8px); }
+        }
+        @keyframes glitch-1 { 0%,100% { clip-path: inset(0 0 0 0); } 20% { clip-path: inset(20% 0 60% 0); } 40% { clip-path: inset(80% 0 10% 0); } }
+        @keyframes glitch-2 { 0%,100% { clip-path: inset(0 0 0 0); } 30% { clip-path: inset(60% 0 30% 0); } 60% { clip-path: inset(10% 0 80% 0); } }
+        @keyframes superFlicker { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } 25%,75% { opacity: 0.4; } }
+        @keyframes rgbShake { 0% { transform: translate(0,0); } 25% { transform: translate(4px, -4px); } 50% { transform: translate(-4px, 4px); } 75% { transform: translate(4px, 4px); } }
+        @keyframes scalePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes hueShift { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+        @keyframes hueSpin { 0% { filter: hue-rotate(0deg) contrast(200%); } 100% { filter: hue-rotate(360deg) contrast(300%); } }
+        @keyframes insanePulse { 0%,100% { opacity: 0.8; } 50% { opacity: 1; transform: scale(1.2); } }
+        @keyframes carGlitch { 0%,100% { filter: brightness(1); } 33% { filter: brightness(3) contrast(200%); } 66% { filter: brightness(0.5) saturate(500%); } }
+        @keyframes trailFreak { 0% { filter: hue-rotate(0deg) blur(40px); } 100% { filter: hue-rotate(360deg) blur(60px); } }
+        @keyframes textGlitch {
+            0%,100% { text-shadow: 0 0 30px #f0f; }
+            20% { text-shadow: -5px 0 #0f0, 5px 0 #f00; }
+            40% { text-shadow: 5px 0 #0f0, -5px 0 #f00; }
+            60% { text-shadow: 0 5px #0ff, 0 -5px #ff0; }
+        }
+        @keyframes flyIn { 0% { left: -1000px; } 100% { left: 50%; transform: translateX(-50%); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    <div class="flux"><span></span></div>
+
+    <div class="delorean-container" id="delorean">
+        <img src="https://i.ibb.co/9hV1Y8k/delorean-transparent.png" class="delorean" alt="DeLorean">
+        <div class="fire-trail"></div>
+        <div class="fire-trail" style="bottom:90px;"></div>
+    </div>
+
+    <div class="flash" id="flash"></div>
+
+    <div class="container">
+        <div class="glitch-panel" data-text="GLITCH JUMP">
+            <h1>GLITCH JUMP</h1>
+            <div class="label">T-MINUS</div>
+            <div class="countdown" id="countdown">9 00:00:00</div>
+            <div class="target">TARGET LOCK: NOV 30 2025 // 22:04</div>
+        </div>
+    </div>
+
+    <script>
+        const sounds = {
+            startup: new Audio('https://cdn.jsdelivr.net/gh/mckaywrigley/bttf-sounds@master/time-circuit-on.mp3'),
+            tick: new Audio('https://cdn.jsdelivr.net/gh/mckaywrigley/bttf-sounds@master/tick.mp3'),
+            alarm: new Audio('https://cdn.jsdelivr.net/gh/mckaywrigley/bttf-sounds@master/time-jump-alarm.mp3'),
+            whoosh: new Audio('https://cdn.jsdelivr.net/gh/mckaywrigley/bttf-sounds@master/reverb-whoosh.mp3')
+        };
+
+        document.addEventListener('click', () => {
+            Object.values(sounds).forEach(s => s.play().catch(()=>{}));
+        }, {once: true});
+
+        setTimeout(() => sounds.startup.play(), 500);
+
+        const target = new Date();
+        target.setDate(target.getDate() + 9);
+        target.setHours(23,59,59,999);
+
+        let jumped = false;
+
+        function update() {
+            const diff = target - new Date();
+            if (diff <= 0 && !jumped) {
+                jumped = true;
+                document.getElementById("countdown").textContent = "0 00:00:00";
+                document.querySelector(".label").textContent = "JUMP EXECUTED";
+                document.querySelectorAll(".countdown, h1").forEach(el => {
+                    el.style.textShadow = "0 0 100px #0f0, 0 0 200px #0f0, 0 0 400px #0f0";
+                });
+
+                // Final meltdown
+                document.getElementById("delorean").style.transition = "all 0.8s";
+                document.getElementById("delorean").style.opacity = "0";
+                document.getElementById("delorean").style.transform = "translateX(200vw) scale(5) rotate(720deg)";
+
+                sounds.alarm.play();
+                setTimeout(() => sounds.whoosh.play(), 600);
+                setTimeout(() => {
+                    document.getElementById("flash").style.transition = "opacity 0.2s";
+                    document.getElementById("flash").style.opacity = "1";
+                    setTimeout(() => location.reload(), 800);
+                }, 1200);
+                return;
+            }
+
+            const d = Math.floor(diff/(1000*60*60*24));
+            const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+            const m = Math.floor((diff%(1000*60*60))/(1000*60));
+            const s = Math.floor((diff%(1000*60))/1000);
+
+            document.getElementById("countdown").textContent = 
+                `${d} ${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+
+            sounds.tick.currentTime = 0;
+            sounds.tick.play().catch(()=>{});
+        }
+
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
